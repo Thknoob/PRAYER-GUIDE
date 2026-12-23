@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prayer Guide</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Prayer Guide</h1>
+    <p>Your Daily Prayer Companion</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Assalamu Alaikum</h2>
+      <p id="date">Loading date...</p>
+      <div class="location-bar">
+        <input type="text" id="cityInput" placeholder="City (e.g. Kuala Lumpur)" />
+        <input type="text" id="countryInput" placeholder="Country (e.g. Malaysia)" />
+        <button type="button" id="updateLocationBtn">Update Location</button>
+      </div>
+    </section>
+
+    <section class="next-prayer">
+      <p class="label">NEXT PRAYER</p>
+      <h2 id="nextPrayer">Loading...</h2>
+      <h1 id="countdown">--:--:--</h1>
+      <p id="prayerTime">Prayer time: --:--</p>
+      <div class="adhan-controls">
+        <button type="button" id="enableAudioBtn">Enable Adhan Audio</button>
+        <button type="button" id="testAdhanBtn">Test / Stop Adhan</button>
+      </div>
+      <p id="audioStatus" class="status-text">Audio locked until you click Enable Adhan Audio.</p>
+    </section>
+
+    <section class="prayers">
+      <h2>Today's Prayer Times</h2>
+      <div id="prayerList">
+        <p class="status-text">Loading prayer times...</p>
+      </div>
+    </section>
+
+    <section class="rakats">
+      <h2>Prayer Rakats</h2>
+      <div class="rakat-item"><span>Fajr</span><span>2 Fard</span></div>
+      <div class="rakat-item"><span>Dhuhr</span><span>4 Fard</span></div>
+      <div class="rakat-item"><span>Asr</span><span>4 Fard</span></div>
+      <div class="rakat-item"><span>Maghrib</span><span>3 Fard</span></div>
+      <div class="rakat-item"><span>Isha</span><span>4 Fard</span></div>
+    </section>
+
+    <section id="surahs" class="content-section">
+      <h2>Short Surahs</h2>
+      <p class="section-subtitle">Read, listen, and memorise short Surahs.</p>
+      <div id="surah-list"></div>
+    </section>
+
+    <section id="hadith" class="content-section">
+      <h2>Short Hadiths</h2>
+      <p class="section-subtitle">Daily reminders from authentic narrations.</p>
+      <div id="hadith-list"></div>
+      <button type="button" id="nextHadithBtn">Next Hadith</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>Prayer Guide &copy; 2026</p>
+  </footer>
+
+  <audio id="adhanPlayer" preload="none"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
