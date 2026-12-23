@@ -17,7 +17,10 @@
       <h2>Assalamu Alaikum</h2>
       <p id="date">Loading date...</p>
       <div class="location-bar">
-        <input type="text" id="cityInput" placeholder="City (e.g. Kuala Lumpur)" />
+        <div class="location-search">
+          <input type="text" id="cityInput" placeholder="City (type 2+ letters)..." autocomplete="off" />
+          <div id="citySuggestions" class="suggestions-box"></div>
+        </div>
         <input type="text" id="countryInput" placeholder="Country (e.g. Malaysia)" />
         <button type="button" id="updateLocationBtn">Update Location</button>
       </div>
