@@ -198,4 +198,57 @@ loadSurahs();
 tick();
 setInterval(tick, 1000);
 
-    
+   const citySuggestionsEl = document.getElementById("citySuggestions");
+let searchTimer = null;
+
+cityInput.addEventListener("input", () => {
+  const query = cityInput.value.trim();
+  clearTimeout(searchTimer);
+
+  if (query.length < 2) {
+    citySuggestionsEl.style.display = "none";
+    citySuggestionsEl.innerHTML = "";
+    return;
+  }
+
+  searchTimer = setTimeout(async () => {
+    try {
+      const res = await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=6&language=en&format=json`
+      );
+      const data = await res.json();
+
+      if (!data.results || data.results.length === 0) {
+        citySuggestionsEl.style.display = "none";
+        return;
+      }
+
+      citySuggestionsEl.innerHTML = "";
+      data.results.forEach((place) => {
+        const item = document.createElement("div");
+        item.className = "suggestion-item";
+        const region = place.admin1 ? `${place.admin1}, ` : "";
+        item.textContent = `${place.name} — ${region}${place.country}`;
+
+        item.addEventListener("click", () => {
+          cityInput.value = place.name;
+          countryInput.value = place.country;
+          citySuggestionsEl.style.display = "none";
+          updateLocationBtn.click();
+        });
+
+        citySuggestionsEl.appendChild(item);
+      });
+
+      citySuggestionsEl.style.display = "block";
+    } catch (err) {
+      citySuggestionsEl.style.display = "none";
+    }
+  }, 250);
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".location-search")) {
+    citySuggestionsEl.style.display = "none";
+  }
+}); 
