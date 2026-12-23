@@ -6,14 +6,18 @@
 
 body {
   font-family: Arial, sans-serif;
-  background:
-    linear-gradient(rgba(7, 27, 24, 0.78), rgba(7, 27, 24, 0.85)),
-    url("./bg.jpg.jpg") center / cover fixed no-repeat;
+  background-color: #071b18;
+  background-image:
+    linear-gradient(rgba(7, 27, 24, 0.55), rgba(7, 27, 24, 0.65)),
+    url("bg.jpg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: #ffffff;
   padding: 20px;
   line-height: 1.5;
   min-height: 100vh;
-
 }
 
 header {
