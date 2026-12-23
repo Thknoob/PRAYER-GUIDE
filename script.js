@@ -1,4 +1,4 @@
-const ADHAN_AUDIO_URL = "./adhan.mp3";
+const ADHAN_AUDIO_URL = "./azan1.mp3";
 const PRAYERS = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
 
 const surahList = document.getElementById("surah-list");
